@@ -1,1 +1,136 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miejsca warte odwiedzenia w Polsce</title>
+    <style>
+        body{
+            background-color: gray;
+        }
 
+        header{
+            background-color: gainsboro;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 15px;
+            width: 75%;
+            height: 75px;
+            border-radius: 100px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 1);
+        }
+
+        .title{
+            text-transform: uppercase;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            font-weight: bold;
+            font-size: 50px;
+            padding: 9px;
+        }
+
+        main{
+            background-color: gainsboro;
+            padding: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            margin-left: auto;
+            margin-right: auto;
+            width: 90%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 1);
+        }
+
+        button{
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+
+        .entry-box {
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            font-weight: bold;
+            font-family: Arial, Helvetica, sans-serif;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="title">
+             Atrakcje turystyczne
+        </div>
+    </header>
+    <main>
+        <div class="form">
+            Miejscowość / Region:
+            <input type="text" name="Miejscowosc" id="miejsc">
+            <br><br>Województwo:
+            <select name="Wojewodztwo" id="woj"> Województwo
+                <option value="dolnoslaskie">dolnośląskie</option>
+                <option value="kujawsko-pomorskie">kujawsko-pomorskie</option>
+                <option value="lubelskie">lubelskie</option>
+                <option value="lubuskie">lubuskie</option>
+                <option value="lodzkie">łódzkie</option>
+                <option value="malopolskie">małopolskie</option>
+                <option value="mazowieckie">mazowieckie</option>
+                <option value="opolskie">opolskie</option>
+                <option value="podkarpackie">podkarpackie</option>
+                <option value="podlaskie">podlaskie</option>
+                <option value="pomorskie">pomorskie</option>
+                <option value="slaskie">śląskie</option>
+                <option value="swietokrzyskie">świętokrzyskie</option>
+                <option value="warminsko-mazurskie">warmińsko-mazurskie</option>
+                <option value="wielkopolskie">wielkopolskie</option>
+                <option value="zachodniopomorskie">zachodniopomorskie</option>
+            </select>
+            <br><br>Rodzaj atrakcji:
+            <input type="radio" name="Rodzaj" class="rodz" value="krajoznawcza" id="kraj">krajoznawcza
+            <input type="radio" name="Rodzaj" class="rodz" value="turystyczna" id="turyst">turystyczna
+            <input type="radio" name="Rodzaj" class="rodz" value="historyczna" id="hist">historyczna
+            <input type="radio" name="Rodzaj" class="rodz" value="inna" id="inna">inna
+            <br><br>Opis:
+            <br><textarea id="desc"></textarea>
+            <br><br><button id="add">Dodaj</button>
+            <button id="clear">Wyczyść</button>
+        </div>
+        <br>
+        <div class="lista"></div>
+    </main>
+    <footer>
+        
+    </footer>
+    <script>
+        const miejscowosc = document.querySelector('#miejsc');
+        const wojewodztwo = document.querySelector('#woj');
+        const rodzaj = document.querySelector('.rodz');
+        const opis = document.querySelector('#desc');
+        const dodaj = document.querySelector('#add');
+        const wyczysc = document.querySelector('#clear');
+        const lista = document.querySelector('.lista');
+
+        dodaj.addEventListener('click', function(){
+            const box = document.createElement('div');
+            box.classList.add('entry-box');
+            const selectedRodzaj = document.querySelector('input[name="Rodzaj"]:checked');
+            box.innerHTML = `
+                <strong>Miejscowość / Region:</strong> ${miejscowosc.value} <br>
+                <strong>Województwo:</strong> ${wojewodztwo.value} <br>
+                <strong>Rodzaj atrakcji:</strong> ${selectedRodzaj ? selectedRodzaj.value : ''} <br>
+                <strong>Opis:</strong> ${opis.value}
+            `;
+            box.addEventListener('click', function(){
+                this.remove();
+            });
+            lista.append(box);
+        });
+    </script>
+</body>
+</html>
